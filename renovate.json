@@ -12,8 +12,10 @@
     "This repository builds two images that have no upstream publisher -- obsidian-headless",
     "is npm-only and Anthropic ships no Claude Code image -- and Renovate keeps both halves",
     "of each image current: the base image on the FROM line, and the npm version baked in.",
+    "The third, restic, extends upstream's image; its one pin is the RESTIC_VERSION ARG that",
+    "names both the base tag and the published tag (datasource=docker).",
     "Merging one of these pull requests runs .github/workflows/images.yml, which derives the",
-    "published tag from the npm ARG and pushes it to ghcr.io."
+    "published tag from the version ARG and pushes it to ghcr.io."
   ],
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
@@ -21,7 +23,8 @@
     {
       "customType": "regex",
       "description": [
-        "The npm version baked into each image. Each is an `ARG <TOOL>_VERSION=` preceded by",
+        "The version pinned in each image: the npm package baked in, or for restic the",
+        "upstream image tag it extends. Each is an `ARG <TOOL>_VERSION=` preceded by",
         "a `# renovate:` comment naming the package, and the build workflow derives the",
         "published image tag from that same ARG -- so merging one of these pull requests is",
         "what produces the image. The FROM lines beside them are handled by Renovate's",

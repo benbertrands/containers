@@ -1,9 +1,10 @@
 name: Container images
 
-# Builds the two images this repository exists for, because neither tool
-# publishes one: obsidian-headless (npm only) and Claude Code (Anthropic ships a
-# devcontainer feature and a reference .devcontainer, explicitly a working
-# example rather than a maintained base image).
+# Builds the images this repository exists for: obsidian-headless (npm only) and
+# Claude Code (Anthropic ships a devcontainer feature and a reference
+# .devcontainer, explicitly a working example rather than a maintained base
+# image), which publish none, and restic, whose upstream image lacks the rclone
+# and sqlite3 a backup to Google Drive needs.
 #
 # Tags are the upstream version, verbatim and nothing else:
 # ghcr.io/<owner>/<image>:X.Y.Z. They are MUTABLE by design -- rebuilding an
@@ -63,7 +64,7 @@ jobs:
           set -euo pipefail
 
           # image:version_arg, the whole set this repository knows how to build.
-          images='claude-code:CLAUDE_CODE_VERSION obsidian-headless:OBSIDIAN_HEADLESS_VERSION'
+          images='claude-code:CLAUDE_CODE_VERSION obsidian-headless:OBSIDIAN_HEADLESS_VERSION restic:RESTIC_VERSION'
 
           changed=''
           all=false

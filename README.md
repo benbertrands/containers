@@ -7,9 +7,10 @@ pushed to `ghcr.io/benbertrands`.
 | --- | --- | --- |
 | [`claude-code`](claude-code/Dockerfile) | [`@anthropic-ai/claude-code`](https://www.npmjs.com/package/@anthropic-ai/claude-code) (npm) | Anthropic ships a devcontainer feature and a reference `.devcontainer`, both described upstream as a working example rather than a maintained base image. |
 | [`obsidian-headless`](obsidian-headless/Dockerfile) | [`obsidian-headless`](https://www.npmjs.com/package/obsidian-headless) (npm) | Ships as an npm package and nothing else. |
+| [`restic`](restic/Dockerfile) | [`restic/restic`](https://hub.docker.com/r/restic/restic) (container image) | Upstream's image has no rclone (restic's only way to Google Drive) and no sqlite3 (for consistent copies of live databases). This is upstream's image with those added. |
 
-Both tools install with `npm install -g`, which makes the installed version
-whatever npm resolved that day. Building them into images instead means a
+The two npm tools install with `npm install -g`, which makes the installed
+version whatever npm resolved that day. Building them into images instead means a
 deployment can pin a version rather than resolve one at deploy time.
 
 ## Pulling
@@ -17,6 +18,7 @@ deployment can pin a version rather than resolve one at deploy time.
 ```sh
 docker pull ghcr.io/benbertrands/obsidian-headless:0.0.14
 docker pull ghcr.io/benbertrands/claude-code:2.1.239
+docker pull ghcr.io/benbertrands/restic:0.20.0
 ```
 
 These are personal builds, published publicly because there is no reason not to.
